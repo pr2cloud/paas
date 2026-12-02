@@ -1,0 +1,31 @@
+# infra/compose.gateway.yml
+name: pr2_gateway
+services:
+  nginx-gateway:
+    image: nginx:1.27-alpine
+    container_name: pr2-gateway
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      NGINX_ENVSUBST_FILTER: "^(DOMAIN)$"
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/templates:/etc/nginx/templates:ro,z
+      - ./nginx/snippets:/etc/nginx/snippets:ro,z
+      - ${DATA_DIR}/certs:/etc/letsencrypt:ro,z
+      - ${DATA_DIR}/wwwroot:/var/www/wwwroot:ro,z
+    networks:
+      pr2_edge_net:
+      pr2_internal_net:
+        aliases:
+          - auth.${DOMAIN}
+          - gitea.${DOMAIN}
+
+networks:
+  pr2_edge_net:
+    external: true
+  pr2_internal_net:
+    external: true

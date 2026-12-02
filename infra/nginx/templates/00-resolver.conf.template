@@ -1,0 +1,4 @@
+# infra/nginx/templates/00-resolver.conf.template
+# Docker dahili DNS sunucusunu aktif eder ve IP önbelleğini 5 saniyede bir tazeler
+
+resolver 127.0.0.11 valid=5s ipv6=off;

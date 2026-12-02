@@ -1,0 +1,47 @@
+name: pr2_mail
+services:
+  stalwart:
+    image: stalwartlabs/stalwart:latest
+    container_name: pr2-stalwart
+    mem_limit: 384m
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    hostname: mail.${DOMAIN}
+    environment:
+      STALWART_PUBLIC_URL: "https://mail.${DOMAIN}"
+      # Parola kurtarma gerekirse yorumu açıp konteyneri yeniden başlatın:
+      # STALWART_RECOVERY_ADMIN: "kurtarma:GeciciSifre2026!"
+    ports:
+      - "25:25"
+      - "465:465"
+      - "587:587"
+      - "993:993"
+      - "${TAILSCALE_IP:-127.0.0.1}:8080:8080"
+    volumes:
+      - ${DATA_DIR}/stalwart/etc:/etc/stalwart:z
+      - ${DATA_DIR}/stalwart/data:/var/lib/stalwart:z
+      - ${DATA_DIR}/stalwart/dkim:/opt/dkim:ro,z
+      - ${DATA_DIR}/certs:/opt/certs:ro,z
+    networks:
+      - pr2_edge_net
+      - pr2_internal_net
+
+  snappymail:
+    image: djmaze/snappymail:latest
+    container_name: pr2-snappymail
+    mem_limit: 192m
+    restart: unless-stopped
+    volumes:
+      - ${DATA_DIR}/snappymail:/var/lib/snappymail:z
+    networks:
+      - pr2_edge_net
+      - pr2_internal_net
+    depends_on:
+      - stalwart
+
+networks:
+  pr2_edge_net:
+    external: true
+  pr2_internal_net:
+    external: true

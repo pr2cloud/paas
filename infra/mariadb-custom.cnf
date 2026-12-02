@@ -1,0 +1,4 @@
+[mysqld]
+innodb_buffer_pool_size = 128M
+max_connections = 50
+performance_schema = OFF

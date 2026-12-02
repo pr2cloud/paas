@@ -1,0 +1,27 @@
+name: pr2_silo
+services:
+  silo:
+    image: pgsty/silo:latest
+    container_name: pr2-silo
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    env_file:
+      - ./.env
+    volumes:
+      - ${DATA_DIR}/silo:/data:z
+    networks:
+      pr2_edge_net:
+      pr2_internal_net:
+        aliases:
+          - silo
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  pr2_edge_net:
+    external: true
+  pr2_internal_net:
+    external: true

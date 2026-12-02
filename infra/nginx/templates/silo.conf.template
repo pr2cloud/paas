@@ -1,0 +1,46 @@
+# 1. S3 API Uç Noktası (s3.${DOMAIN})
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name s3.${DOMAIN};
+
+    ssl_certificate     /etc/letsencrypt/live/${DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${DOMAIN}/privkey.pem;
+    include /etc/nginx/snippets/tls-base.conf;
+
+    client_max_body_size 500M;
+    proxy_buffering off;
+    proxy_request_buffering off;
+
+    location / {
+        set $upstream http://pr2-silo:9000;
+        proxy_pass $upstream;
+        include /etc/nginx/snippets/proxy-headers.conf;
+
+    }
+}
+
+# 2. SILO Web Yönetim Konsolu (s3-console.${DOMAIN} - Yalnızca Tailscale VPN)
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name s3-console.${DOMAIN};
+
+    ssl_certificate     /etc/letsencrypt/live/${DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${DOMAIN}/privkey.pem;
+    include /etc/nginx/snippets/tls-base.conf;
+
+    allow 100.64.0.0/10;
+    deny all;
+
+    client_max_body_size 500M;
+    proxy_buffering off;
+
+    location / {
+        set $upstream http://pr2-silo:9001;
+        proxy_pass $upstream;
+        include /etc/nginx/snippets/proxy-headers.conf;
+    }
+}

@@ -1,0 +1,18 @@
+# infra/nginx/templates/01-default.conf.template
+# https upgrade
+# Kök alan adına gelen HTTP isteklerini TLS hatasına takılmadan doğrudan main.${DOMAIN} adresine yönlendir
+server {
+    listen 80;
+    listen [::]:80;
+    server_name ${DOMAIN};
+
+    return 301 https://main.${DOMAIN}$request_uri;
+}
+
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+    
+    return 301 https://$host$request_uri;
+}

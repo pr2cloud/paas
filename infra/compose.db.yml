@@ -1,0 +1,45 @@
+name: pr2_db
+services:
+  mariadb:
+    image: mariadb:11
+    container_name: pr2-mariadb
+    mem_limit: 384m
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - ${DATA_DIR}/mariadb:/var/lib/mysql:z
+      - ./mariadb-custom.cnf:/etc/mysql/conf.d/pr2-custom.cnf:ro,z
+    networks:
+      pr2_internal_net:
+        aliases:
+          - mariadb
+          - db
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: pr2-phpmyadmin
+    mem_limit: 128m
+    restart: unless-stopped
+    environment:
+      PMA_HOST: pr2-mariadb
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 128M
+    networks:
+      - pr2_edge_net
+      - pr2_internal_net
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+networks:
+  pr2_edge_net:
+    external: true
+  pr2_internal_net:
+    external: true
