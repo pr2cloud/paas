@@ -1,0 +1,21 @@
+name: pr2_sso
+services:
+  dex:
+    image: ghcr.io/dexidp/dex:v2.41.1
+    container_name: pr2-dex
+    restart: unless-stopped
+    command: ["dex", "serve", "/etc/dex/dex-config.yaml"]
+    env_file:
+      - ./.env
+    volumes:
+      - ./dex-config.yaml:/etc/dex/dex-config.yaml:ro,z
+      - ${DATA_DIR}/dex:/var/dex:z
+    networks:
+      - pr2_edge_net
+      - pr2_internal_net
+
+networks:
+  pr2_edge_net:
+    external: true
+  pr2_internal_net:
+    external: true

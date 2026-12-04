@@ -1,0 +1,38 @@
+/* Belge içindeki başlık sayılarını (.md içindeki `1.1.A` kısımlarını) şıklaştırır */
+.vp-doc :is(h1, h2, h3, h4) code {
+  background-color: transparent !important;
+  padding: 0 !important;
+  color: inherit !important;
+  font-family: var(--vp-font-family-mono), monospace !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 0.95em;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+/* Sayı ile başlık yazısı çok bitişik kalırsa araya hafif boşluk açar */
+.vp-doc h1 code, .vp-doc h2 code, .vp-doc h3 code, .vp-doc h4 code {
+  margin-right: 0.3em;
+ } 
+  /* Tek satırlık kod bloklarını tıklanabilir yap */
+.vp-doc :not(pre) > code {
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+  position: relative;
+}
+
+.vp-doc :not(pre) > code:hover {
+  background-color: var(--vp-c-brand-soft);
+}
+
+/* Kopyalandı efekti */
+.vp-doc :not(pre) > code.copied {
+  background-color: var(--vp-c-green-soft);
+  color: var(--vp-c-green-1);
+}
+
+.vp-doc :not(pre) > code.copied::after {
+  content: " ✓";
+  font-weight: bold;
+}
+

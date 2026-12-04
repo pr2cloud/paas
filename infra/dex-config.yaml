@@ -1,0 +1,38 @@
+issuer: https://auth.pr2cloud.duckdns.org
+
+storage:
+  type: sqlite3
+  config:
+    file: /var/dex/dex.db
+
+web:
+  http: 0.0.0.0:5556
+
+connectors:
+  - type: google
+    id: google
+    name: Google
+    config:
+      clientID: $DEX_GOOGLE_CLIENT_ID
+      clientSecret: $DEX_GOOGLE_CLIENT_SECRET
+      redirectURI: https://auth.pr2cloud.duckdns.org/callback
+      # İsteğe bağlı: Sadece belirli bir Google Workspace alan adına izin vermek için aktif edin
+      # hostedDomains:
+      #   - pr2cloud.duckdns.org
+
+oauth2:
+  skipApprovalScreen: true
+
+staticClients:
+  - id: gitea
+    redirectURIs:
+      - 'https://gitea.pr2cloud.duckdns.org/user/oauth2/dex/callback'
+    name: 'Gitea'
+    secretEnv: DEX_GITEA_CLIENT_SECRET
+
+  # Gelecek SaaS Uygulamaları İçin Örnek Şablon:
+  # - id: saas-app
+  #   redirectURIs:
+  #     - 'https://app.pr2cloud.duckdns.org/api/auth/callback/dex'
+  #   name: 'SaaS Uygulaması'
+  #   secret: $DEX_APP_CLIENT_SECRET

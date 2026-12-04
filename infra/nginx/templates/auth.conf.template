@@ -1,0 +1,16 @@
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name auth.${DOMAIN};
+
+    ssl_certificate     /etc/letsencrypt/live/${DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${DOMAIN}/privkey.pem;
+    include /etc/nginx/snippets/tls-base.conf;
+
+    location / {
+        set $upstream http://pr2-dex:5556;
+        proxy_pass $upstream;
+        include /etc/nginx/snippets/proxy-headers.conf;
+    }
+}

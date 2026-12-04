@@ -1,0 +1,17 @@
+name: pr2_runner
+services:
+  act-runner:
+    image: gitea/act_runner:latest
+    container_name: pr2-gitea-runner
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    volumes:
+      - ${DATA_DIR}/gitea-runner:/data:z
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - pr2_internal_net
+
+networks:
+  pr2_internal_net:
+    external: true
