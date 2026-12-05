@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <linearGradient id="cloudGrad" x1="15%" y1="85%" x2="85%" y2="15%">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="45%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <filter id="softGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0284C7" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- Cloud Shape (works seamlessly on both Light & Dark modes) -->
+  <path d="M 148 378
+           L 368 378
+           C 424 378 468 334 468 278
+           C 468 228 432 186 384 179
+           C 372 118 318 72 254 72
+           C 192 72 140 114 126 172
+           C 80 182 44 223 44 273
+           C 44 331 90 378 148 378 Z"
+        fill="url(#cloudGrad)"
+        filter="url(#softGlow)"/>
+
+  <!-- Pi (π) Symbol -->
+  <path d="M 142 232
+           C 146 216 158 208 176 208
+           L 262 208
+           L 262 226
+           L 234 226
+           L 234 306
+           C 234 316 239 321 247 321
+           C 254 321 259 316 261 308
+           L 275 312
+           C 271 330 258 340 241 340
+           C 222 340 212 328 212 307
+           L 212 226
+           L 184 226
+           L 176 296
+           C 173 323 163 340 148 340
+           C 139 340 133 334 133 326
+           C 133 319 138 314 144 307
+           C 151 299 154 287 156 268
+           L 161 226
+           L 155 226
+           C 149 226 145 229 142 232 Z"
+        fill="#FFFFFF"/>
+
+  <!-- Letter r -->
+  <path d="M 288 238
+           L 308 238
+           L 308 258
+           C 315 243 326 236 340 236
+           C 345 236 349 237 352 238
+           L 348 258
+           C 344 256 340 256 336 256
+           C 320 256 310 268 310 288
+           L 310 338
+           L 288 338 Z"
+        fill="#FFFFFF"/>
+
+  <!-- Exponent 2 -->
+  <path d="M 358 196
+           C 358 178 370 166 388 166
+           C 405 166 416 176 416 191
+           C 416 203 409 211 394 222
+           L 378 234
+           L 417 234
+           L 417 248
+           L 357 248
+           L 357 236
+           L 383 216
+           C 395 207 400 200 400 192
+           C 400 184 395 179 387 179
+           C 379 179 374 185 373 196 Z"
+        fill="#FFFFFF"/>
+</svg>

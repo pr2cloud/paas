@@ -43,7 +43,7 @@ export default defineConfig({
 
           server.watcher.on("add", touchConfig);
           server.watcher.on("unlink", touchConfig);
-          //     server.watcher.on("change", touchConfig); // Front matter değişikliklerinde sidebar'ı canlı yeniler
+               server.watcher.on("change", touchConfig); // Front matter değişikliklerinde sidebar'ı canlı yeniler
         },
       },
     ],
@@ -208,9 +208,9 @@ export default defineConfig({
 
     nav: [
       {
-        text: "Konu2",
-        link: "/konu2/",
-        activeMatch: "/konu2/",
+        text: "Rehber",
+        link: "/rehber/",
+        activeMatch: "/rehber/",
       },
       
       { text: "Sözlük", link: "/dict/", activeMatch: "/dict/" },
@@ -219,7 +219,7 @@ export default defineConfig({
 
     sidebar: {
       "/": generateDynamicSidebar("src/", "/"),
-      "/konu2/": generateDynamicSidebar("src/konu2", "/konu2/"),
+      "/rehber/": generateDynamicSidebar("src/rehber", "/rehber/"),
       "/dict/": generateDynamicSidebar("src/dict", "/dict/"),
       "/a/": generateDynamicSidebar("src/a", "/a/"),
     },
