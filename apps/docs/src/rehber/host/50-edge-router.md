@@ -243,7 +243,7 @@ networks:
 
 Gelen alt alan adını (*.) otomatik çözümleyen, aktif protokolü/yolu gösteren ve ekosistemdeki temel servislere (main., docs., dev., git.) hızlı geçiş kartları sunan tek dosyalık, harici bağımlılığı olmayan `<-DATA_DIR->/wwwroot/index.html` dosyası.
 
-- [index.html](../ek/index-html.md) 
+- [index.html](../../ek/index-html.md) 
 
 
 

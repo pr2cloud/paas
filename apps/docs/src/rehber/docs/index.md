@@ -19,7 +19,7 @@ tags: ["vitepress", "docs", "monorepo", "architecture", "deployment"]
 
 | Katman / Hedef | Çalışma Alanı (`apps/*`) | Teknoloji Yığını | Üretilen Çıktı | İlgili Rehber |
 | :--- | :--- | :--- | :--- | :--- |
-| **Çekirdek & UI** | `apps/docs` | VitePress + Vue 3 + Genel CSS | `dist/` (Statik HTML/CSS/JS) | [A. Kurulum](./a-kurulum) · [B. Sidebar](./b-sidebar) · [C. Bileşenler](./c-bilesenler) |
+| **Çekirdek & UI** | `apps/docs` | VitePress + Vue 3 + Genel CSS | `dist/` (Statik HTML/CSS/JS) | A. Kurulum · B. Sidebar · C. Bileşenler |
 | **Statik & Bulut** | `apps/docs` | Nginx / S3 (RustFS) / GitHub Pages | Doğrudan Statik Yayın | [D. Canlı Dağıtım](./d-dagitim) |
 | **Konteyner Servisi** | `apps/docs` | Docker Multi-Stage (`nginx:alpine`) | `pr2-docs-latest.tar.gz` | [D. Canlı Dağıtım](./d-dagitim) |
 | **Masaüstü (Desktop)** | `apps/desktop` | Electron + `electron-builder` | `.AppImage` / `.exe` / `.dmg` | [E. Desktop Wrapper](./e-desktop) |

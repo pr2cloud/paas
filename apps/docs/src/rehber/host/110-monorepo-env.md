@@ -67,10 +67,10 @@ Monorepo yapısında derleme çıktıları, önbellek dizinleri ve yerel çalı�
 :::
 
 > nano -> ctrl+shit+V ctrl+O .gitignore crtl+X 
- - [.gitignore](../ek/gitignore.md) şablonunu `<-SOURCE_DIR->/.gitignore` konumuna ekleyin
+ - [.gitignore](../../ek/gitignore.md) şablonunu `<-SOURCE_DIR->/.gitignore` konumuna ekleyin
 
 > nano -> ctrl+shit+V ctrl+O .dockerignore crtl+X
- - [.dockerignore](../ek/dockerignore.md) şablonunu `<-SOURCE_DIR->/.dockerignore` konumuna ekleyin
+ - [.dockerignore](../../ek/dockerignore.md) şablonunu `<-SOURCE_DIR->/.dockerignore` konumuna ekleyin
 
 
 ### 2. `package.json`
