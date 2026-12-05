@@ -1,0 +1,25 @@
+# 1. VitePress Dokümantasyon Geliştirme Ortamı (docs.${DOMAIN})
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name docs.${DOMAIN};
+
+    ssl_certificate     /etc/letsencrypt/live/${DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${DOMAIN}/privkey.pem;
+    include /etc/nginx/snippets/tls-base.conf;
+
+    # İsteğe bağlı: Geliştirme ortamını yalnızca Tailscale VPN ağına sınırlamak için açın:
+    # allow 100.64.0.0/10;
+    # deny all;
+
+    location / {
+        set $upstream http://pr2-docs-dev:5174;
+        proxy_pass $upstream;
+        include /etc/nginx/snippets/proxy-headers.conf;
+
+        # HMR (Hot Module Replacement) WebSocket zaman aşımı koruması
+        proxy_read_timeout 86400s;
+        proxy_send_timeout 86400s;
+    }
+}

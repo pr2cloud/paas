@@ -23,7 +23,7 @@ export default defineConfig({
     server: {
       host: true,
             allowedHosts: ['.pr2cloud.duckdns.org'],
-      port: 5173,
+      port: 5174,
       watch: {
         usePolling: true, // Docker volume üzerinde yeni dosya olaylarını yakalar
         interval: 300,
