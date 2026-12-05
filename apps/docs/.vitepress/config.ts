@@ -22,8 +22,8 @@ export default defineConfig({
   vite: {
     server: {
       host: true,
-            allowedHosts: ['.pr2cloud.duckdns.org'],
-      port: 5174,
+      allowedHosts: process.env.DOMAIN ? [`.${process.env.DOMAIN}`] : true,
+      port: Number(process.env.DOCS_PORT) || 5174,
       watch: {
         usePolling: true, // Docker volume üzerinde yeni dosya olaylarını yakalar
         interval: 300,

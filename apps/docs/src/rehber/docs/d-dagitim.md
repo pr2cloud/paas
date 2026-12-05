@@ -16,45 +16,63 @@ VitePress `pnpm --filter docs build` komutuyla tamamen statik HTML, CSS ve JS do
 
 ---
 
-## 1. Statik `dist` Klasörünü Doğrudan Yayınlama
+## 1. Statik `dist` Çıktısını Mevcut Nginx Gateway İçine Bağlayarak Yayınlama
 
-### A. Nginx Ters Vekil Üzerinden Yayınlama
+Ek bir konteyner çalıştırmaya gerek kalmadan, derlenen `apps/docs/dist` klasörünü doğrudan mevcut **Nginx Gateway (`compose.gateway.yml`)** konteynerine bağlayabilir ve ana alan adınızın altında (`/docs/`) yayınlayabilirsiniz.
 
-Derlenen `apps/docs/dist` klasörünü sunucudaki statik yayın dizinine (örneğin `/var/www/docs`) kopyalayın ve Nginx sunucu bloğunu yapılandırın:
+##### A. `/docs/` Alt Yoluna Göre Statik Derleme Alma
+`config.ts` dosyanızda varsayılan olarak tanımlı olan `/docs/` temel yolunu kullanarak üretim çıktısını üretin:
 
 ```bash
-# 1. Statik derlemeyi alın ve yayın dizinine aktarın
-pnpm --filter docs build
-sudo mkdir -p /var/www/docs
-sudo cp -r apps/docs/dist/* /var/www/docs/
+VITE_BASE_PATH=/docs/ pnpm --filter docs build
 ```
 
-:::details `/etc/nginx/conf.d/docs.conf`
+##### B. `compose.gateway.yml` İçine `dist` Klasörünü Bağlama
+Mevcut Nginx Gateway servisinizin `volumes` bölümüne derlenen statik dizini salt-okunur (`:ro,z`) olarak ekleyin:
+
+```yaml
+services:
+  gateway:
+    image: nginx:alpine
+    container_name: pr2-gateway
+    restart: unless-stopped
+    volumes:
+      - ./nginx/templates:/etc/nginx/templates:ro,z
+      # VitePress statik dist çıktısını doğrudan Gateway konteynerine bağlar:
+      - ../apps/docs/dist:/usr/share/nginx/html/docs:ro,z
+```
+
+##### C. Nginx Şablonunda `/docs/` Yolu Oluşturma (`<-SOURCE_DIR->/infra/nginx/templates/gateway.conf.template`)
+Ana sunucu bloğunuzun (`server_name ${DOMAIN};`) içerisine `/docs/` alt yolunu karşılayan ve VitePress'in `cleanUrls: true` özelliğini destekleyen `location` kurallarını ekleyin:
+
 ```nginx
-server {
-    listen 80;
-    server_name ://example.com;
+# /docs yazıldığında /docs/ adresine yönlendir
+location = /docs {
+    return 301 /docs/;
+}
 
-    root /var/www/docs;
+# VitePress statik dosyaları ve cleanUrls (.html uzantısız) yönlendirmesi
+location /docs/ {
+    alias /usr/share/nginx/html/docs/;
     index index.html;
+    try_files $uri $uri/ $uri.html /docs/index.html;
+}
 
-    # Sadece Tailscale VPN ağına açmak için (İsteğe bağlı)
-    # allow 100.64.0.0/10;
-    # deny all;
-
-    # VitePress temiz URL (cleanUrls) ve SPA yönlendirmesi
-    location / {
-        try_files \$uri uri/ uri.html /index.html;
-    }
-
-    # Statik varlıklar için uzun süreli tarayıcı önbelleği
-    location ~* \.(js|css|png|jpg|jpeg|gif|svg|ico|woff2?)\$ {
-        expires 30d;
-        add_header Cache-Control "public, immutable";
-    }
+# Hash'lenmiş JS/CSS varlıkları için uzun süreli tarayıcı önbelleği
+location /docs/assets/ {
+    alias /usr/share/nginx/html/docs/assets/;
+    expires 1y;
+    add_header Cache-Control "public, max-age=31536000, immutable";
 }
 ```
-:::
+
+##### D. Gateway Konteynerini Yenileme
+```bash
+cd <-SOURCE_DIR->/infra
+docker compose -f compose.gateway.yml up -d --force-recreate
+```
+*(Artık dokümantasyon siteniz `https://<-DOMAIN->/docs/` adresinde sıfır kaynak tüketimiyle Nginx üzerinden sunulur.)*
+
 
 ### B. S3 / RustFS Nesne Depolama Üzerinden Yayınlama
 
@@ -117,7 +135,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Build Docs
         env:
-          VITE_BASE_URL: /saasguide/
+          VITE_BASE_URL: /paas/
         run: pnpm --filter docs build
       - uses: actions/upload-pages-artifact@v3
         with:
