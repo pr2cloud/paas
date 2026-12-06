@@ -11,7 +11,7 @@ RUN pnpm install --frozen-lockfile
 RUN pnpm --filter api build
 
 # Yalnızca api için gereken üretim bağımlılıklarını izole dizine çıkar
-RUN pnpm --filter api --prod deploy /pruned
+RUN pnpm --filter api --prod --legacy deploy /pruned
 
 # 2. Aşama: Hafif Üretim Çalışma Zamanı (Runner)
 FROM node:22-bookworm-slim AS runner
