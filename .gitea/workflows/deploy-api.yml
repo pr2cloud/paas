@@ -13,7 +13,9 @@ jobs:
     runs-on: self-hosted
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        run: |
+          rm -rf ./* .[!.]* 2>/dev/null || true
+          git clone --depth 1 --branch "${{ github.ref_name }}" "http://pr2-gitea:3000/${{ github.repository }}.git" .
 
       - name: Set Target Environment
         run: |
