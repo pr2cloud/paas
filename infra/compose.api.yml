@@ -1,0 +1,25 @@
+services:
+  api:
+    image: gitea.${DOMAIN}/${REPO_OWNER:-pr2}/pr2-api:${IMAGE_TAG:-latest}
+    container_name: pr2-api-${APP_ENV:-prod}
+    mem_limit: 256m
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      - APP_ENV=${APP_ENV:-prod}
+      - PORT=3000
+    networks:
+      - pr2_edge_net
+      - pr2_internal_net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+networks:
+  pr2_edge_net:
+    external: true
+  pr2_internal_net:
+    external: true

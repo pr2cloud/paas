@@ -1,0 +1,46 @@
+name: NestJS API Build & Rollout
+
+on:
+  push:
+    branches: [test, prod]
+    paths:
+      - "apps/api/**"
+      - "packages/**"
+
+env:
+  REGISTRY: gitea.${{ vars.DOMAIN }}
+  IMAGE_NAME: ${{ github.repository_owner }}/pr2-api
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set Target Environment
+        run: |
+          if [ "${{ github.ref_name }}" = "prod" ]; then
+            echo "APP_ENV=prod" >> $GITHUB_ENV
+            echo "TAG=latest" >> $GITHUB_ENV
+          else
+            echo "APP_ENV=test" >> $GITHUB_ENV
+            echo "TAG=test" >> $GITHUB_ENV
+          fi
+
+      - name: Login to Gitea OCI Registry
+        run: echo "${{ secrets.REGISTRY_TOKEN }}" | docker login $REGISTRY -u ${{ github.actor }} --password-stdin
+
+      - name: Build & Push NestJS Image
+        run: |
+          docker build -f apps/api/Dockerfile -t $REGISTRY/$IMAGE_NAME:$TAG .
+          docker push $REGISTRY/$IMAGE_NAME:$TAG
+
+      - name: Deploy Container to Target Environment
+        run: |
+          cd /opt/pr2source/infra
+          APP_ENV=$APP_ENV IMAGE_TAG=$TAG REPO_OWNER=${{ github.repository_owner }} \
+            docker compose -p pr2_api_$APP_ENV -f compose.api.yml pull
+          APP_ENV=$APP_ENV IMAGE_TAG=$TAG REPO_OWNER=${{ github.repository_owner }} \
+            docker compose -p pr2_api_$APP_ENV -f compose.api.yml up -d --remove-orphans
+          docker image prune -f
