@@ -1,0 +1,21 @@
+{
+  "name": "mobile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "VITE_BASE_PATH=/ pnpm --filter docs build && cap sync",
+    "android:open": "pnpm sync && cap open android",
+    "android:apk": "pnpm sync && cd android && ./gradlew assembleDebug",
+    "ios:open": "pnpm sync && cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0",
+    "docs": "workspace:*"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.0.0"
+  }
+}

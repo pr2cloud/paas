@@ -1,0 +1,135 @@
+Delivered-To: i.yucel.mail@gmail.com
+Received: by 2002:a05:6f02:c883:b0:136:3aae:858f with SMTP id a3csp4704893rcg;
+        Fri, 27 Nov 2026 19:10:59 -0800 (PST)
+X-Received: by 2002:a05:600c:a317:b0:4bb:a5f1:fb56 with SMTP id 5b1f17b1804b1-4bba5f20897mr180637255e9.26.1795835459498;
+        Fri, 27 Nov 2026 19:10:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795835459; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PGPo13C+hTtV11PV3aUnnqXlDFA+P+Mk8NVKCteshaxHkELJ5WKV49yp6xxRiZGt3p
+         l+hLgy4IaR2iw6/boa4oqII1awfHVAbL0mKDt0Je1Np578a7AENTBjAzdl37AbOXQ3m6
+         wDm27RVRBiMxDE6hPSdAbWNZ/LNQCe7LYuhQdQ4IA/xZMCpC0c0prDMjP4ArbBpoUHGW
+         zynzwb5cQvnR+uSwpt7o4OfHJp2Jt+y4S2wHhen2lFSVD52+/8wFonZt22OK9G9W7awV
+         GX7vQOQMb8mR4yoV/Cb6APS2JttK6eK6fmfTNyNCR9JgNmXy/phVTC98bSoUc4yFsDyr
+         VxHg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:tls-required:message-id:from:date:mime-version
+         :dkim-signature:dkim-signature;
+        bh=FZeQ6uMKXij26QdaxtYYJaeFZEjbknUqQ7NJbl5wZFI=;
+        fh=QUG5PfyaM6vvghk5vBXjiFmcpFdlvZWi2jY69kE6xtY=;
+        b=RWpWklFQIT12mHsOAWJr1gXR5jgoH4RENd6h9lIn7uL+uzzNMZN6J67x4aQ7okAFp6
+         HcnM7NiQNFxZBRD0nxaVCacyp0k88ZcbtVPJm19Seabx5j98I/9psSuxuBRmgC6WR3VT
+         Hj3tx1RZ0n+qQyiraF8SqtpbRdCgWKgJdhCvFzFfCmLRKWz/9vAVP4aqqVCHe3Bb9swI
+         0RZ/yo4UOe0P8At0PfXLuHFLL7cqB96BfL5Ne5uxlduRGLrymk8NP28prNGbGcNnzxPc
+         5ynhiYZTz9Shrd2VnQG6rGXhyJQrpItvfKwACP5FyJEXrWmrwcfuF0Hl6DeF2UZuUQ+j
+         UFyQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=neutral (invalid public key) header.i=@belgelerim.com.tr header.s=v1-ed25519 header.b=etpnQLmt;
+       dkim=pass header.i=@belgelerim.com.tr header.s=v1-rsa header.b=SwPCV7XD;
+       spf=pass (google.com: domain of admin@belgelerim.com.tr designates 77.245.155.165 as permitted sender) smtp.mailfrom=admin@belgelerim.com.tr;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=belgelerim.com.tr
+Return-Path: <admin@belgelerim.com.tr>
+Received: from mail.belgelerim.com.tr (mail.belgelerim.com.tr. [77.245.155.165])
+        by mx.google.com with ESMTPS id ffacd0b85a97d-4ab73813efbsi52372822f8f.427.2026.11.27.19.10.59
+        for <i.yucel.mail@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 27 Nov 2026 19:10:59 -0800 (PST)
+Received-SPF: pass (google.com: domain of admin@belgelerim.com.tr designates 77.245.155.165 as permitted sender) client-ip=77.245.155.165;
+Authentication-Results: mx.google.com;
+       dkim=neutral (invalid public key) header.i=@belgelerim.com.tr header.s=v1-ed25519 header.b=etpnQLmt;
+       dkim=pass header.i=@belgelerim.com.tr header.s=v1-rsa header.b=SwPCV7XD;
+       spf=pass (google.com: domain of admin@belgelerim.com.tr designates 77.245.155.165 as permitted sender) smtp.mailfrom=admin@belgelerim.com.tr;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=belgelerim.com.tr
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519; d=belgelerim.com.tr; c=relaxed/relaxed; r=y;
+	h=To:Subject:Message-ID:From:Date; t=1795835458; bh=FZeQ6uMKXij26QdaxtYYJae
+	FZEjbknUqQ7NJbl5wZFI=; b=etpnQLmtrcM50l1683fVklH98dEnFaTOes1RY3xg2gdjjsQPcZ
+	1lU659+wUdrApXxn+Tw0pA2FrGWsu5UhArBQ==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa; d=belgelerim.com.tr; c=relaxed/relaxed; r=y;
+	h=To:Subject:Message-ID:From:Date; t=1795835458; bh=FZeQ6uMKXij26QdaxtYYJae
+	FZEjbknUqQ7NJbl5wZFI=; b=SwPCV7XD4uiB21UO+OMcSFXQHAbX67TtO7KADPO0VMcuR1xHCF
+	gf/0nLJlZv5SH/uHmRn3qMAqzJeQgLVXJHa1WVTOWTJh8nMmFPdW9NZB6ja1v0y4rDbWn/SzqkM
+	1iOodubaWKkAPVs974pzW2hCPndTawxoiMF7lkKKrlPGpdIu2enkxSppofr1aPyGdtMH0Yp3F0P
+	3AbzzXnnix1Emvm7dvyu897u1tLQBeQ1vT+3PFZAOEs5c7JiSRrDrIELXcPEC/GvXxxKTec7t6r
+	7giE3HJczXMW/bYlMV7ZTDRrsGH2sJwAvtHUwJLVeF50CTsp5dfZS0v0U4FueXfctaA==;
+MIME-Version: 1.0
+Date: Sat, 28 Nov 2026 03:10:58 +0000
+Content-Type: multipart/alternative;
+ boundary="1d67eebf-ac39-44b2-a74e-3b5dcff545e1-1"
+From: admin@belgelerim.com.tr
+Message-ID: <f6f6a358122a79cd78d22a77f57f9ae2e0943e62@belgelerim.com.tr>
+TLS-Required: No
+Subject: sieve scripts
+To: i.yucel.mail@gmail.com
+
+--1d67eebf-ac39-44b2-a74e-3b5dcff545e1-1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+require ["vnd.stalwart.expressions", "enclose", "body", "variables"];
+
+# Sadece kendi domainimizden d=C4=B1=C5=9Far=C4=B1ya giden maillere =C5=
+=9Fablon uygula
+if address :domain :is "from" "belgelerim.com.tr" {
+=C2=A0=C2=A0=C2=A0 # D=C3=BCz metin mailleri de HTML =C5=9Fablonuna sarma=
+lar veya sonuna kurumsal altbilgi ekler
+=C2=A0=C2=A0=C2=A0 enclose :subject "${subject}" :headers ["From", "To", =
+"Cc", "Date"] text:
+<div style=3D"font-family: Arial, sans-serif; color: #1e293b; font-size: =
+14px; line-height: 1.6;">
+=C2=A0 ${body}
+=C2=A0 <hr style=3D"border: none; border-top: 1px solid #e2e8f0; margin: =
+24px 0 16px 0;" />
+=C2=A0 <table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"f=
+ont-size: 12px; color: #64748b;">
+=C2=A0=C2=A0=C2=A0 <tr>
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 <td style=3D"padding-right: 14px;">
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 <img src=3D"https://belgelerim=
+.com.tr https://belgelerim.com.tr/ " alt=3D"Logo" width=3D"48" style=3D"d=
+isplay: block; border-radius: 6px;" />
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 </td>
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 <td>
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 <strong style=3D"color: #0f172=
+a; font-size: 13px;">Kurumsal =C4=B0leti=C5=9Fim</strong><br />
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 Web: <a href=3D"https://belgel=
+erim.com.tr https://belgelerim.com.tr/ " style=3D"color: #2563eb; text-de=
+coration: none;">belgelerim.com.tr</a>
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 </td>
+=C2=A0=C2=A0=C2=A0 </tr>
+=C2=A0 </table>
+</div>
+.
+;
+}
+--1d67eebf-ac39-44b2-a74e-3b5dcff545e1-1
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta http-equiv=3D"Content-Type" content=3D"t=
+ext/html; charset=3Dutf-8"></head><body><div>require ["vnd.stalwart.expre=
+ssions", "enclose", "body", "variables"];</div><div><br></div><div># Sade=
+ce kendi domainimizden d=C4=B1=C5=9Far=C4=B1ya giden maillere =C5=9Fablon=
+ uygula</div><div>if address :domain :is "from" "belgelerim.com.tr" {</di=
+v><div>=C2=A0=C2=A0=C2=A0 # D=C3=BCz metin mailleri de HTML =C5=9Fablonun=
+a sarmalar veya sonuna kurumsal altbilgi ekler</div><div>=C2=A0=C2=A0=C2=
+=A0 enclose :subject "${subject}" :headers ["From", "To", "Cc", "Date"] t=
+ext:</div><div>&lt;div style=3D"font-family: Arial, sans-serif; color: #1=
+e293b; font-size: 14px; line-height: 1.6;"&gt;</div><div>=C2=A0 ${body}</=
+div><div>=C2=A0 &lt;hr style=3D"border: none; border-top: 1px solid #e2e8=
+f0; margin: 24px 0 16px 0;" /&gt;</div><div>=C2=A0 &lt;table cellpadding=
+=3D"0" cellspacing=3D"0" border=3D"0" style=3D"font-size: 12px; color: #6=
+4748b;"&gt;</div><div>=C2=A0=C2=A0=C2=A0 &lt;tr&gt;</div><div>=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 &lt;td style=3D"padding-right: 14px;"&gt;</div><div=
+>=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 &lt;img src=3D"<a href=3D"htt=
+ps://belgelerim.com.tr">https://belgelerim.com.tr</a>" alt=3D"Logo" width=
+=3D"48" style=3D"display: block; border-radius: 6px;" /&gt;</div><div>=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0 &lt;/td&gt;</div><div>=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 &lt;td&gt;</div><div>=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+ &lt;strong style=3D"color: #0f172a; font-size: 13px;"&gt;Kurumsal =C4=B0=
+leti=C5=9Fim&lt;/strong&gt;&lt;br /&gt;</div><div>=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 Web: &lt;a href=3D"<a href=3D"https://belgelerim.co=
+m.tr">https://belgelerim.com.tr</a>" style=3D"color: #2563eb; text-decora=
+tion: none;"&gt;belgelerim.com.tr&lt;/a&gt;</div><div>=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 &lt;/td&gt;</div><div>=C2=A0=C2=A0=C2=A0 &lt;/tr&gt;</div><d=
+iv>=C2=A0 &lt;/table&gt;</div><div>&lt;/div&gt;</div><div>.</div><div>;</=
+div><div>}</div><div><br></div></body></html>
+--1d67eebf-ac39-44b2-a74e-3b5dcff545e1-1--

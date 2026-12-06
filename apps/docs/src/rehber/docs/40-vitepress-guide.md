@@ -3,7 +3,7 @@ title: "B. Dinamik Sidebar Yapısı"
 description: "YAML Front Matter meta verileriyle otomatik sol menü ağacı oluşturan sidebar.ts mekanizması."
 outline: [2, 3]
 sidebarTitle: "Özet"
-index: 30
+index: 40
 isContent: true
 hidden: false
 status: "published"

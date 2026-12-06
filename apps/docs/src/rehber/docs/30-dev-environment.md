@@ -2,8 +2,8 @@
 title: "Docker Geliştirme Ortamı (Development Environment)"
 description: "πr² Cloud ekosisteminde IP ve porttan bağımsız, Wildcard HTTPS üzerinden 7/24 aktif çalışan, canlı yenileme (HMR) destekli konteyner tabanlı geliştirme ortamı rehberi."
 outline: [2, 3]
-sidebarTitle: "Geliştirme Ortamı (Docker Dev)"
-index: 25
+sidebarTitle: "Geliştirme Ortamı (Docker)"
+index: 30
 isContent: true
 hidden: false
 status: "published"

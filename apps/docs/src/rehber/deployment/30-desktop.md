@@ -2,15 +2,15 @@
 title: "E. Desktop Wrapper (Electron)"
 description: "apps/docs dokümantasyonunu bağımsız bir apps/desktop Electron çalışma alanı paketi ile çevrimdışı masaüstü uygulamasına dönüştürme."
 outline: [2, 3]
-sidebarTitle: "E. Desktop Wrapper (Electron)"
-index: 50
+sidebarTitle: "Desktop Wrapper (Electron)"
+index: 30
 isContent: true
 hidden: false
 status: "published"
 tags: ["vitepress", "electron", "desktop", "monorepo", "pnpm"]
 ---
 
-# E. Desktop Wrapper (`apps/desktop`)
+# Desktop Wrapper (`apps/desktop`)
 
 `apps/docs` projesine masaüstü bağımlılıkları karıştırmamak için Electron sarmalayıcısını monorepo içinde bağımsız bir çalışma alanı (`apps/desktop`) olarak konumlandırıyoruz. `apps/desktop`, derlenen `apps/docs/dist` çıktısını tüketerek Windows, Linux ve macOS için çevrimdışı çalışan tek dosyalık uygulamalar üretir.
 

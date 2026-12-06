@@ -2,21 +2,22 @@
 title: "D. Canlı Ortama Dağıtım (Deployment)"
 description: "VitePress statik dist çıktısının Nginx, S3/RustFS, GitHub Pages/Gitea ve Docker imajı (export/import) ile canlı ortama dağıtımı."
 outline: [2, 3]
-sidebarTitle: "D. Canlı Dağıtım (Deployment)"
-index: 40
+sidebarTitle: "Canlı Dağıtım (Deployment)"
+index: 20
 isContent: true
 hidden: false
 status: "published"
 tags: ["vitepress", "deployment", "nginx", "s3", "github-pages", "gitea", "docker"]
 ---
 
-# D. Canlı Ortama Dağıtım (Deployment)
+# Canlı Ortama Dağıtım (Deployment)
 
 VitePress `pnpm --filter docs build` komutuyla tamamen statik HTML, CSS ve JS dosyaları (`apps/docs/dist`) üretir. Bu statik çıktı, sunucu kaynağını yormadan 3 farklı yöntemle canlıya alınabilir.
 
----
+## 1. Statik
 
-## 1. Statik `dist` Çıktısını Mevcut Nginx Gateway İçine Bağlayarak Yayınlama
+
+### A. Statik `dist` Çıktısını Mevcut Nginx Gateway İçine Bağlayarak Yayınlama
 
 Ek bir konteyner çalıştırmaya gerek kalmadan, derlenen `apps/docs/dist` klasörünü doğrudan mevcut **Nginx Gateway (`compose.gateway.yml`)** konteynerine bağlayabilir ve ana alan adınızın altında (`/docs/`) yayınlayabilirsiniz.
 
@@ -189,7 +190,7 @@ jobs:
 
 ## 3. Docker İmajı Oluşturma, Kaydetme ve Yükleme
 
-Düşük RAM'li (4 GB) canlı VPS sunucusunda Node.js/VitePress derlemesi çalıştırıp belleği zorlamak yerine, imajı yerel makinede derleyip sıkıştırılmış `.tar.gz` arşivi olarak sunucuya aktarabilirsiniz.
+Canlı VPS sunucusunda Node.js/VitePress derlemesi çalıştırıp sistemi meşgul etmek yerine, imajı yerel makinede derleyip sıkıştırılmış `.tar.gz` arşivi olarak sunucuya aktarabilirsiniz. Geliştirme uygulamaları ve bağımlılıklarını sunucuya kurmanıza gerek yoktur.
 
 ### A. Çok Aşamalı Dockerfile (`apps/docs/Dockerfile`)
 

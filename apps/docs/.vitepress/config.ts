@@ -171,7 +171,7 @@ export default defineConfig({
     siteTitle: "πr² Cloud",
 
     socialLinks: [
-      { icon: "github", link: "https://github.com/hibrahimyucel/saasguide" },
+      { icon: "github", link: "https://github.com/pr2cloud/paas" },
     ],
 
     footer: {
@@ -209,19 +209,19 @@ export default defineConfig({
     nav: [
       {
         text: "Rehber",
-        link: "/rehber/",
+        link: "/rehber/master-architecture-guide",
         activeMatch: "/rehber/",
       },
       
       { text: "Sözlük", link: "/dict/", activeMatch: "/dict/" },
-      { text: "VPS", link: "/a/", activeMatch: "/a/" },
+      
     ],
 
     sidebar: {
       "/": generateDynamicSidebar("src/", "/"),
       "/rehber/": generateDynamicSidebar("src/rehber", "/rehber/"),
       "/dict/": generateDynamicSidebar("src/dict", "/dict/"),
-      "/a/": generateDynamicSidebar("src/a", "/a/"),
+      
     },
   },
 });

@@ -1,0 +1,45 @@
+{
+  "name": "desktop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/main.mjs",
+    "scripts": {
+  "dev": "VITE_BASE_PATH=/ pnpm --filter docs build && electron .",
+  "build": "VITE_BASE_PATH=/ pnpm --filter docs build && electron-builder",
+  "build:linux": "VITE_BASE_PATH=/ pnpm --filter docs build && electron-builder --linux",
+  "build:win": "VITE_BASE_PATH=/ pnpm --filter docs build && electron-builder --win"
+
+  },
+  "dependencies": {
+    "docs": "workspace:*"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.pr2cloud.docs",
+    "productName": "SaaS-VPS Rehberi",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      {
+        "from": "../docs/dist",
+        "to": "dist",
+        "filter": ["**/*"]
+      }
+    ],
+    "linux": {
+      "target": ["AppImage"]
+    },
+    "win": {
+      "target": ["portable"]
+    },
+    "mac": {
+      "target": ["dmg"]
+    }
+  }
+}

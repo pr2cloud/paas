@@ -5,8 +5,14 @@ services:
     container_name: pr2-docs-dev
     restart: unless-stopped
     working_dir: /workspace
+    mem_limit: 768m
+    memswap_limit: 1024m
+    cpus: 0.75
     env_file:
       - ./.env
+    environment:
+      - NODE_OPTIONS=--max-old-space-size=512
+      - CHOKIDAR_INTERVAL=2000
     command: >
       sh -c "apt-get update && apt-get install -y --no-install-recommends git &&
              corepack enable &&
@@ -19,6 +25,7 @@ services:
     networks:
       - pr2_edge_net
       - pr2_internal_net
+
 
   # Yeni Geliştirilecek SaaS Uygulaması (API / Web) İçin Hazır Şablon:
   # app-dev:

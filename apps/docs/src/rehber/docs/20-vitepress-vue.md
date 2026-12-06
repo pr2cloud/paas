@@ -2,7 +2,7 @@
 title: "C. Özel Vue Bileşeni Ekleme"
 description: "Markdown içinde parametrik kod blokları oluşturmak için DynamicSnippet.vue bileşeninin yazılması ve global kaydı."
 outline: [2, 3]
-sidebarTitle: "Geliştirme"
+sidebarTitle: "Vue Bileşeni"
 index: 20
 isContent: true
 hidden: false

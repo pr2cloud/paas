@@ -2,8 +2,8 @@
 title: "D. Dağıtım Teknolojileri ve Hedef Ortamlar"
 description: "VitePress statik çıktısının yayınlanabileceği Web, Bulut, Konteyner, Masaüstü ve Mobil teknolojilerinin teknik çalışma prensipleri ve karşılaştırması."
 outline: [2, 3]
-sidebarTitle: "Dağıtım Teknolojileri"
-index: 35
+sidebarTitle: "Dağıtım Mimarisi"
+index: 10
 isContent: true
 hidden: false
 status: "published"
@@ -15,6 +15,10 @@ tags: ["vitepress", "deployment", "architecture", "nginx", "s3", "docker", "elec
 VitePress derleme (`build`) aşamasında sunucu taraflı bir çalışma zamanına (Node.js, PHP vb.) ihtiyaç duymayan **saf statik dosyalar (`HTML`, `CSS`, `JS`)** üretir. Bu mimari esneklik sayesinde tek bir çıktı, hiçbir kod değişikliği yapılmadan farklı altyapı teknolojileriyle yayınlanabilir.
 
 Rehberimizin devamındaki uygulama adımlarında tüm senaryoları görebilmeniz için **6 temel dağıtım yaklaşımının** tamamına yer verdik. Gerçek projelerde ihtiyacınıza göre bunlardan yalnızca birini veya birkaçını seçmeniz yeterlidir.
+
+::: warning Hedef ortamlar için doğru araç seçimi 
+Cross-Platform derlemeler için Github - Expo gibi sağlayıcıları kullanmak çok daha pratiktir.
+:::
 
 ---
 
