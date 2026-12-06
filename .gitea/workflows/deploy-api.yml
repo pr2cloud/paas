@@ -3,9 +3,6 @@ name: NestJS API Build & Rollout
 on:
   push:
     branches: [test, prod]
-    paths:
-      - "apps/api/**"
-      - "packages/**"
 
 env:
   REGISTRY: gitea.${{ vars.DOMAIN }}
@@ -13,7 +10,7 @@ env:
 
 jobs:
   build-and-deploy:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
