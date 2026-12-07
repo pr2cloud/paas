@@ -52,6 +52,7 @@ jobs:
           cd apps/github-deploy
           pnpm add -D @tauri-apps/cli@latest
           npx tauri init --ci --app-name "pr2cloud-demo" --window-title "πr² Cloud Demo" --frontend-dist "../dist" --dev-url "http://localhost:5173"
+          node -e 'const fs=require("fs"); const p="src-tauri/tauri.conf.json"; const c=JSON.parse(fs.readFileSync(p,"utf8")); c.identifier="org.pr2cloud.demo"; fs.writeFileSync(p,JSON.stringify(c,null,2));'
           npx tauri build
 
       - uses: actions/upload-artifact@v4
