@@ -29,7 +29,7 @@ export default defineConfig({
         interval: 300,
       },
     },
-    plugins: [
+    /*plugins: [
       {
         name: "auto-sidebar-reload",
         configureServer(server) {
@@ -43,10 +43,10 @@ export default defineConfig({
 
           server.watcher.on("add", touchConfig);
           server.watcher.on("unlink", touchConfig);
-               server.watcher.on("change", touchConfig); // Front matter değişikliklerinde sidebar'ı canlı yeniler
+          server.watcher.on("change", touchConfig); // Front matter değişikliklerinde sidebar'ı canlı yeniler
         },
       },
-    ],
+    ],*/
   },
 
   title: "πr² Cloud",
