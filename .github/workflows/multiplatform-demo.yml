@@ -2,48 +2,16 @@ name: Multi-Platform Distribution Pipeline
 
 on:
   push:
-    branches: [main]
-    paths:
-      - "apps/github-deploy/**"
-      - ".github/workflows/multiplatform-demo.yml"
     tags:
       - "v*"
   workflow_dispatch:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 jobs:
-  # --- 1. WEB (GITHUB PAGES - SADECE PUBLIC REPO VEYA PRO PLAN) ---
-  deploy-web-pages:
-    if: github.event.repository.private == false
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: "pnpm"
-      - run: |
-          pnpm install --frozen-lockfile
-          pnpm --filter github-deploy build
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: apps/github-deploy/dist
-      - id: deployment
-        uses: actions/deploy-pages@v4
-
-  # --- 2. MASAÜSTÜ (TAURI v2 - LINUX, WINDOWS, MACOS) ---
+  # --- 1. MASAÜSTÜ (TAURI v2 - LINUX, WINDOWS, MACOS) ---
   build-desktop-tauri:
-    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     strategy:
       fail-fast: false
       matrix:
@@ -51,19 +19,32 @@ jobs:
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: "pnpm"
+
+      - uses: pnpm/action-setup@v4
+
+      - name: Get pnpm store directory
+        shell: bash
+        run: echo "STORE_PATH=$(pnpm store path --silent)" >> $GITHUB_ENV
+
+      - uses: actions/cache@v4
+        with:
+          path: ${{ env.STORE_PATH }}
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+
       - uses: dtolnay/rust-toolchain@stable
+
       - name: Install Linux Tauri Dependencies
         if: matrix.platform == 'ubuntu-22.04'
         run: |
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+
       - name: Build Vite & Package Tauri Desktop
         run: |
           pnpm install --frozen-lockfile
@@ -72,28 +53,29 @@ jobs:
           pnpm add -D @tauri-apps/cli@latest
           npx tauri init --ci --app-name "pr2cloud-demo" --window-title "πr² Cloud Demo" --frontend-dist "../dist" --dev-url "http://localhost:5173"
           npx tauri build
+
       - uses: actions/upload-artifact@v4
         with:
           name: desktop-${{ matrix.platform }}
           path: apps/github-deploy/src-tauri/target/release/bundle/**/*
 
-  # --- 3. MOBİL (CAPACITOR - ANDROID APK) ---
+  # --- 2. MOBİL (CAPACITOR - ANDROID APK) ---
   build-mobile-capacitor:
-    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
           distribution: "temurin"
           java-version: "21"
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: "pnpm"
+
+      - uses: pnpm/action-setup@v4
+
       - name: Build Vite & Package Android APK
         run: |
           pnpm install --frozen-lockfile
@@ -105,6 +87,7 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+
       - uses: actions/upload-artifact@v4
         with:
           name: mobile-android-apk
