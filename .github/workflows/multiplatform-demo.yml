@@ -44,7 +44,14 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: desktop-${{ matrix.platform }}
-          path: apps/github-deploy/src-tauri/target/release/bundle/**/*
+          path: |
+            apps/github-deploy/src-tauri/target/release/bundle/appimage/*.AppImage
+            apps/github-deploy/src-tauri/target/release/bundle/deb/*.deb
+            apps/github-deploy/src-tauri/target/release/bundle/rpm/*.rpm
+            apps/github-deploy/src-tauri/target/release/bundle/msi/*.msi
+            apps/github-deploy/src-tauri/target/release/bundle/nsis/*.exe
+            apps/github-deploy/src-tauri/target/release/bundle/dmg/*.dmg
+          if-no-files-found: warn
 
   # --- 2. MOBİL ANDROID (CAPACITOR - APK) ---
   build-mobile-android:
@@ -123,5 +130,5 @@ jobs:
       - name: Publish All Platform Binaries to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: release-artifacts/**/*
+          files: release-artifacts/*
           generate_release_notes: true
