@@ -77,7 +77,7 @@ jobs:
           name: mobile-android-apk
           path: apps/github-deploy/android/app/build/outputs/apk/debug/*.apk
 
-  # --- 3. MOBİL iOS (CAPACITOR - UNSIGNED .IPA) ---
+  # --- 3. MOBİL iOS (CAPACITOR - SIMULATOR .APP.ZIP) ---
   build-mobile-ios:
     runs-on: macos-latest
     steps:
@@ -87,7 +87,7 @@ jobs:
           node-version: 22
       - uses: pnpm/action-setup@v4
 
-      - name: Build Vite & Package Unsigned iOS App
+      - name: Build Vite & Package iOS Simulator App
         run: |
           pnpm install --frozen-lockfile
           pnpm --filter github-deploy build
@@ -97,23 +97,22 @@ jobs:
           npx cap add ios
           cd ios/App
           if [ -d "App.xcworkspace" ]; then
-            xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$PWD/build"
+            xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphonesimulator -derivedDataPath "$PWD/DerivedData" CODE_SIGNING_ALLOWED=NO
           else
-            xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$PWD/build"
+            xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -derivedDataPath "$PWD/DerivedData" CODE_SIGNING_ALLOWED=NO
           fi
-          mkdir -p Payload
-          cp -r build/App.app Payload/
-          zip -r pr2cloud-demo-ios-unsigned.ipa Payload
+          cd DerivedData/Build/Products/Release-iphonesimulator
+          zip -r ../../../pr2cloud-demo-ios-simulator.app.zip App.app
 
       - uses: actions/upload-artifact@v4
         with:
-          name: mobile-ios-ipa
-          path: apps/github-deploy/ios/App/pr2cloud-demo-ios-unsigned.ipa
+          name: mobile-ios-app
+          path: apps/github-deploy/ios/App/pr2cloud-demo-ios-simulator.app.zip
 
   # --- 4. TÜM ÇIKTILARI GITHUB RELEASES ALTINDA YAYINLA ---
   publish-release:
     needs: [build-desktop-tauri, build-mobile-android, build-mobile-ios]
-    if: always() && startsWith(github.ref, 'refs/tags/v')
+    if: ${{ always() && startsWith(github.ref, 'refs/tags/v') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
