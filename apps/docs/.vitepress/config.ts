@@ -29,7 +29,7 @@ export default defineConfig({
         interval: 300,
       },
     },
-    /*plugins: [
+    plugins: [
       {
         name: "auto-sidebar-reload",
         configureServer(server) {
@@ -46,7 +46,7 @@ export default defineConfig({
           server.watcher.on("change", touchConfig); // Front matter değişikliklerinde sidebar'ı canlı yeniler
         },
       },
-    ],*/
+    ],
   },
 
   title: "πr² Cloud",
@@ -212,16 +212,16 @@ export default defineConfig({
         link: "/rehber/master-architecture-guide",
         activeMatch: "/rehber/",
       },
-      
+
       { text: "Sözlük", link: "/dict/", activeMatch: "/dict/" },
-      
+
     ],
 
     sidebar: {
       "/": generateDynamicSidebar("src/", "/"),
       "/rehber/": generateDynamicSidebar("src/rehber", "/rehber/"),
       "/dict/": generateDynamicSidebar("src/dict", "/dict/"),
-      
+
     },
   },
 });
