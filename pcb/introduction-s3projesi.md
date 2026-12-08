@@ -1,1 +1,0 @@
-"Yüklediğim Pocket S3 proje dokümanlarını (README ve 01–16 arası belgeler ile Go kaynak kodlarını) incele. Ben sadece yazılımcıyım; donanım tarafında Raspberry Pi 5 (4 GB) / CM4 üzerinden ilerleyeceğiz ve Go öğrenerek yazılımı geliştireceğim. Kaldığımız yerden, ilk prototip kurulumu ve Go kodlarını geliştirme adımıyla devam edelim."
