@@ -4,7 +4,7 @@ import fs from "node:fs";
 import { type HeadConfig } from "vitepress";
 
 const hiddenUrls = new Set<string>();
-const siteURL = "https://docs.pr2cloud.duckdns.org/docs/";
+const siteURL = "https://pr2cloud.github.io/paas/";
 
 export default defineConfig({
   base: process.env.VITE_BASE_PATH || "/docs/",

@@ -26,10 +26,10 @@ hero:
       link: /rehber/master-architecture-guide
     - theme: alt
       text: GitHub Pages
-      link: https://hibrahimyucel.github.io/saasguide/
+      link: https://pr2cloud.github.io/paas/
     - theme: alt
       text: GitHub Repository
-      link: https://github.com/hibrahimyucel/saasguide
+      link: https://github.com/pr2cloud/paas
 
 features:
   - icon: 🌐
