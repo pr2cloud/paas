@@ -109,12 +109,12 @@ jobs:
             xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -derivedDataPath "$PWD/DerivedData" CODE_SIGNING_ALLOWED=NO
           fi
           cd DerivedData/Build/Products/Release-iphonesimulator
-          zip -r ../../../pr2cloud-demo-ios-simulator.app.zip App.app
+          zip -r "$GITHUB_WORKSPACE/apps/github-deploy/ios/pr2cloud-demo-ios-simulator.app.zip" App.app
 
       - uses: actions/upload-artifact@v4
         with:
           name: mobile-ios-app
-          path: apps/github-deploy/ios/App/pr2cloud-demo-ios-simulator.app.zip
+          path: apps/github-deploy/ios/pr2cloud-demo-ios-simulator.app.zip
 
   # --- 4. TÜM ÇIKTILARI GITHUB RELEASES ALTINDA YAYINLA ---
   publish-release:
@@ -130,5 +130,5 @@ jobs:
       - name: Publish All Platform Binaries to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: release-artifacts/*
+          files: release-artifacts/**/*
           generate_release_notes: true
